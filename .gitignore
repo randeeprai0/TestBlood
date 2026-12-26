@@ -19,6 +19,7 @@ htmlcov/
 build/
 dist/
 *.egg-info/
+/target/
 
 # Local VS Code modernization runtime files
 /.github/modernize/.runtime/agent-hooks/

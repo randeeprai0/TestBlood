@@ -1,0 +1,11 @@
+[package]
+name = "blood-cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "raktic"
+path = "src/main.rs"
+
+[dependencies]
+blood-core = { path = "../blood-core" }

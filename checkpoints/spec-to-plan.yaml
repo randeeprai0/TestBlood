@@ -1,0 +1,85 @@
+metadata:
+  generated: "2026-12-27"
+  source_spec: "User request (2026-12-27)"
+  target_plan: "plan.md"
+
+summary:
+  total_requirements: 5
+  covered_requirements: 5
+  missing_requirements: 0
+  coverage_percentage: 100.0
+
+requirements:
+  - req_id: "REQ-001"
+    req_description: "Rust core, ownership-based memory safety, no-GC runtime, and behavior-preserving migration."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-1"
+      phase_name: "Establish the Rust core and preserve current behavior"
+      items:
+        - item_id: "1.1"
+          description: "Create Rust workspace and core/CLI entry points."
+        - item_id: "1.2"
+          description: "Port current language subset and verify parity."
+    notes: "Current Python implementation remains the temporary oracle."
+  - req_id: "REQ-002"
+    req_description: "Typed needs/fails effects, injectable test environments, and built-in verification/model checking."
+    priority: "P1"
+    plan_mapping:
+      phase: "Phase-2"
+      phase_name: "Define safe values, typed effects, and injectable environments"
+      items:
+        - item_id: "2.1"
+          description: "Specify types, ownership, and effect semantics."
+        - item_id: "2.2"
+          description: "Implement injectable capabilities and deterministic test doubles."
+        - item_id: "2.3"
+          description: "Implement bounded model checking for a documented subset."
+        - item_id: "5.1"
+          description: "Use verification in bootstrap validation."
+    notes: ""
+  - req_id: "REQ-003"
+    req_description: "Native and freestanding WASM targets with native/browser UI and qualified Windows support."
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Add native and freestanding WebAssembly targets"
+      items:
+        - item_id: "3.1"
+          description: "Add native and wasm32-unknown-unknown backends and validate imports."
+        - item_id: "3.2"
+          description: "Build UI targets and test platform support."
+    notes: "UI framework remains to be selected."
+  - req_id: "REQ-004"
+    req_description: "Self-hosting compiler, raktic CLI toolchain, and four editor integrations."
+    priority: "P2"
+    plan_mapping:
+      phase: "Phase-3"
+      phase_name: "Deliver the CLI and editor integrations"
+      items:
+        - item_id: "4.1"
+          description: "Implement raktic CLI workflows."
+        - item_id: "4.2"
+          description: "Add and test editor integrations."
+        - item_id: "5.1"
+          description: "Bootstrap the compiler from Raktic."
+    notes: ""
+  - req_id: "REQ-005"
+    req_description: "Substantiate performance and WASM-size claims with reproducible evidence."
+    priority: "P3"
+    plan_mapping:
+      phase: "Phase-4"
+      phase_name: "Bootstrap, verify, and substantiate claims"
+      items:
+        - item_id: "5.2"
+          description: "Create reproducible benchmark suites and record provenance."
+    notes: "No benchmark thresholds or independent results are supplied yet."
+
+missing_requirements: []
+orphan_plan_items: []
+
+validation:
+  passed: true
+  errors: []
+  warnings:
+    - "UI framework and exact type/effect semantics require decisions before their implementation phases."

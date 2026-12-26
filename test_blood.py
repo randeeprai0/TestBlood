@@ -7,7 +7,7 @@ from blood import BloodError, Lexer, Parser, run
 class BloodTests(unittest.TestCase):
     def test_example(self):
         output = io.StringIO()
-        with open("example.blood", "r", encoding="utf-8") as source:
+        with open("example.rakt", "r", encoding="utf-8") as source:
             run(source.read(), output)
         self.assertEqual(output.getvalue(), "5\n4\n3\n2\n1\nDone\n")
 

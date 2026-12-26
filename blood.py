@@ -253,12 +253,12 @@ def run(source, output=None):
 
 def repl():
     interpreter = Interpreter()
-    print("Blood 1.0")
+    print("Raktic 1.0")
     print("Type # comments to keep notes; Ctrl+C or Ctrl+D to exit.")
     buffer = ""
     while True:
         try:
-            line = input("blood> ")
+            line = input("raktic> ")
             buffer = (buffer + "\n" + line).strip()
             if not buffer:
                 continue
