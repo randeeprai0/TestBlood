@@ -4,7 +4,7 @@ TestBlood is an experimental implementation of the **Raktic** programming langua
 
 ## Run
 
-Run a Blood program with the Rust CLI:
+Run a Raktic program with the Rust CLI:
 
 ```powershell
 cargo run -p blood-cli -- example.rakt

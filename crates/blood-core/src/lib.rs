@@ -77,9 +77,15 @@ impl Lexer {
                     self.position += 1;
                 }
             } else if "(){}=+-*/%!<>,".chars().any(|symbol| symbol == character) {
-                let pair: String = self.source.iter().skip(self.position).take(2).collect();
-                if ["==", "!=", "<=", ">="].contains(&pair.as_str()) {
-                    tokens.push(Token::Symbol(pair));
+                let pair = match (character, self.source.get(self.position + 1)) {
+                    ('=', Some('=')) => Some("=="),
+                    ('!', Some('=')) => Some("!="),
+                    ('<', Some('=')) => Some("<="),
+                    ('>', Some('=')) => Some(">="),
+                    _ => None,
+                };
+                if let Some(pair) = pair {
+                    tokens.push(Token::Symbol(pair.to_owned()));
                     self.position += 2;
                 } else {
                     tokens.push(Token::Symbol(character.to_string()));
@@ -177,7 +183,7 @@ impl Parser {
     }
 
     fn advance(&mut self) -> Token {
-        let token = self.current().clone();
+        let token = std::mem::replace(&mut self.tokens[self.position], Token::Eof);
         self.position += 1;
         token
     }
