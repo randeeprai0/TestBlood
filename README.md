@@ -1,57 +1,63 @@
 # TestBlood
 
-TestBlood is an experimental implementation of the **Raktic** programming language. The repository currently contains a Rust-hosted interpreter and the original Python interpreter as a behavior reference.
+TestBlood is an experimental implementation of the **Raktic** programming language. It includes a Rust interpreter and CLI, plus the original Python interpreter as a behavior reference.
 
-## Run
+## Requirements
 
-Run a Raktic program with the Rust CLI:
+- Rust 1.85 or newer (edition 2024)
+- Python 3 for the reference interpreter and Rust/Python parity test
+
+## Quick start
+
+Run the example:
 
 ```powershell
 cargo run -p blood-cli -- example.rakt
 ```
 
-The built executable is named `raktic`.
-
-Start an interactive Rust session:
+Start the interactive interpreter:
 
 ```powershell
 cargo run -p blood-cli
 ```
 
-The Python reference implementation can still be run with `python blood.py [file]`.
+To build the `raktic` executable:
 
-## Syntax
+```powershell
+cargo build -p blood-cli --release
+```
+
+The Python reference can also run a program with `python blood.py example.rakt`, or start interactively with `python blood.py`.
+
+## Language preview
 
 ```rakt
-# Comment
-let count = 5
-count = count - 1
+# Variables, arithmetic, and control flow
+let count = 3
 
-print(count)
-
-if (count > 0) {
-    print("positive")
-} else {
-    print("not positive")
+while (count > 0) {
+    print(count)
+    count = count - 1
 }
 
-while (count < 10) {
-    count = count + 1
+if (count == 0) {
+    print("Done")
+} else {
+    print("Unexpected")
 }
 ```
 
-Supported values are integers, strings, and booleans (`true`, `false`). Operators include
-`+`, `-`, `*`, `/`, `%`, `==`, `!=`, `<`, `>`, `<=`, and `>=`.
+The current interpreter supports integers, strings, booleans (`true` and `false`), variables, assignment, `print`, `if`/`else`, and `while`. Operators are `+`, `-`, `*`, `/`, `%`, `==`, `!=`, `<`, `>`, `<=`, and `>=`. Integer division rounds down.
 
-## Test
+## Tests
 
 ```powershell
 cargo test --workspace
 python -m unittest -v
 ```
 
-The Rust parity test invokes `python` from `PATH` (or the executable named by `PYTHON`) while the Python reference remains in the repository.
+The Rust integration test compares representative output and errors against the Python reference. Python must be available as `python` on `PATH`; alternatively, set `PYTHON` to the Python executable.
 
 ## Project status
 
-The Rust interpreter currently covers the existing language subset: integers, strings, booleans, variables, arithmetic, comparisons, printing, and `if`/`while` blocks. Typed effects, injectable capabilities, model checking, Raktic-to-native/WASM compilation, UI targets, the full CLI/editor toolchain, and a self-hosting compiler are planned, not yet implemented. Comparative speed and binary-size claims are not verified by this project.
+The Rust interpreter currently implements the language preview above. Typed effects, injectable capabilities, model checking, native and WebAssembly compilation, UI targets, the complete CLI/editor toolchain, and a self-hosting compiler are future work. Performance and binary-size claims have not been independently verified by this project.
